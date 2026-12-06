@@ -1,0 +1,82 @@
+name: Publish v4991 verified APK and diagnostic source
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v4991.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release-v4991
+  cancel-in-progress: false
+env:
+  TAG: v4991-cp371
+  APK: VTLite_Reborn_v4991.apk
+  SOURCE: VTLite_Reborn_v4991_Diagnostic_Source.zip
+  APK_SHA: be4894494d05b4a366ff0d2e378010cc1fbf00ef836416a67ef1dc0e994a304a
+  SOURCE_SHA: fd8e521b9e8ead1ee632099ea4f58e30c0f972bddfd5d44f4de07f789a1ba278
+  NOTES: releases/CP371.md
+jobs:
+  draft:
+    if: github.repository == 'Ahaozpj/VTLite-Reborn' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify source bundle and attach to draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SRC="source/releases/$TAG/$SOURCE"
+          test "$(stat -c %s "$SRC")" = 141687
+          printf '%s  %s\n' "$SOURCE_SHA" "$SRC" | sha256sum --strict -c -
+          unzip -tqq "$SRC"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "VTLite Reborn v4991 — диагностика и конфиденциальность" --notes-file "$NOTES" --draft --prerelease
+          fi
+          existing=$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name == \"$SOURCE\") | [.size, .digest] | @tsv")
+          if [ -z "$existing" ]; then
+            test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+            gh release upload "$TAG" "$SRC"
+          fi
+          test "$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name == \"$SOURCE\") | [.size, .digest] | @tsv")" = "$(printf '141687\tsha256:%s' "$SOURCE_SHA")"
+          echo 'Verified source bundle attached.'
+  publish:
+    needs: draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download exact signed APK from public Drive file
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check gdown==5.2.0
+          gdown 10E_WC3dj12aCOFVjuCGFsqRJxVbyj4uK -O "$APK" --quiet
+          test "$(stat -c %s "$APK")" = 81096064
+          printf '%s  %s\n' "$APK_SHA" "$APK" | sha256sum --strict -c -
+          unzip -tqq "$APK"
+      - name: Verify certificate, attach APK, publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B="$ANDROID_HOME/build-tools/35.0.0"
+          test -x "$B/apksigner"
+          "$B/apksigner" verify --verbose --print-certs "$APK" > certificate.txt
+          grep -Fx 'Signer #1 certificate SHA-256 digest: 9f830d4306dc3c365f3cac64fffbb200544a0b44ea0a87b4c191314b6eab1e88' certificate.txt
+          "$B/aapt2" dump badging "$APK" > badging.txt
+          grep -F "package: name='com.vtosters.lite' versionCode='4991'" badging.txt
+          "$B/zipalign" -c -P 16 4 "$APK"
+          existing=$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name == \"$APK\") | [.size, .digest] | @tsv")
+          if [ -z "$existing" ]; then
+            test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+            gh release upload "$TAG" "$APK"
+          fi
+          test "$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name == \"$APK\") | [.size, .digest] | @tsv")" = "$(printf '81096064\tsha256:%s' "$APK_SHA")"
+          test "$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name == \"$SOURCE\") | [.size, .digest] | @tsv")" = "$(printf '141687\tsha256:%s' "$SOURCE_SHA")"
+          gh release edit "$TAG" --draft=false --prerelease
+          gh release view "$TAG" --json isDraft,isPrerelease,assets,url
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = false
