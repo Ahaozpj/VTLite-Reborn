@@ -1,0 +1,106 @@
+name: N402 attach full audited source project
+on:
+  push:
+    branches: [qa/n402-full-source]
+    paths: ['.github/workflows/n402-full-source.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Ahaozpj/VTLite-Reborn' && github.ref == 'refs/heads/qa/n402-full-source' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: source/n402
+      - name: Fetch pinned public inputs
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/n402"
+          mkdir -p "$W"
+          cd "$W"
+          U=https://github.com/Ahaozpj/VTLite-Reborn/releases/download/v4991-cp371
+          curl -fsSL --retry 2 --max-time 180 "$U/VTLite_Reborn_v4991_Source_Reconstruction_N388.zip" -o n388.zip
+          curl -fsSL --retry 2 --max-time 180 "$U/VTLite_Reborn_v4991_N401_Public_Source_Upgrade.zip" -o n401.zip
+          curl -fsSL --retry 2 --max-time 180 "$U/VTLite_Reborn_v4991.apk" -o input.apk
+          curl -fsSL --retry 2 --max-time 180 https://github.com/vtosters/lite/archive/refs/tags/v1.1.6-release.zip -o upstream.zip
+          S=https://github.com/baksmali/smali/releases/download/3.0.10
+          curl -fsSL --retry 2 --max-time 180 "$S/baksmali-3.0.10-fat-release.jar" -o baksmali.jar
+          curl -fsSL --retry 2 --max-time 180 "$S/smali-3.0.10-fat-release.jar" -o smali.jar
+          cat <<'SUMS' | sha256sum --strict -c -
+          67c21c04dca7a3698a9f5fa68b4473d21fb14fe0290425ccf509a1e07256c368  n388.zip
+          a1dd0ae107f7a0391efc82da9226d3f0a41a77e5896a7c895686a3b3cd3571bb  n401.zip
+          be4894494d05b4a366ff0d2e378010cc1fbf00ef836416a67ef1dc0e994a304a  input.apk
+          ef1f68d1a3d3282841a622f62767fb6aa25e427ee3b82e9e6dc3c45b9a9df884  upstream.zip
+          37ae4a41a8886e15c20b8362fa4250f96bbdb55e1a608199ad8b5dff068b588f  baksmali.jar
+          32fa0e88a6c397b3922201adf5f3e534fbaed5a663c71d0c558c3ddce0af844a  smali.jar
+          SUMS
+          printf '%s  %s\n' b70c0b0c3d13ddf047b41bd0e0252532bbb684dc41c7a77fb0568bfbe7fd21c8 "$GITHUB_WORKSPACE/source/n402/prepare_public.py" e3f9e6f579003b14946c48c5e1deb9e3c6576eb949ed030963654c292d05a169 "$GITHUB_WORKSPACE/source/n402/public-patch.json" | sha256sum --strict -c -
+          cat "$GITHUB_WORKSPACE"/source/n402/N402-vendor.part00{1,2,3,4,5,6} > vendor.tar.gz
+          printf '%s  %s\n' f2ad811488ca7a89085f966fb2fbe51295a174f7133305b4f66cf017593c5e2d vendor.tar.gz | sha256sum --strict -c -
+      - name: Reconstruct and verify full source archive
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export PYTHONDONTWRITEBYTECODE=1
+          W="$RUNNER_TEMP/n402"
+          cd "$W"
+          unzip -q n401.zip -d kit
+          cd kit
+          sha256sum --strict -c SHA256SUMS
+          cd "$W"
+          python3 kit/reconstruct.py "$W/n388.zip" "$W/upstream.zip" "$W/input.apk" "$W/baksmali.jar" "$W/smali.jar" "$W/project" > "$W/reconstruct.log" 2>&1 || { tail -20 "$W/reconstruct.log"; exit 1; }
+          tail -3 "$W/reconstruct.log"
+          NAME=VTLite_Reborn_v4991_N402_Full_Public_Source.zip
+          python3 "$GITHUB_WORKSPACE/source/n402/prepare_public.py" "$W/project" "$GITHUB_WORKSPACE/source/n402/public-patch.json" "$W/vendor.tar.gz" "$W/$NAME"
+          printf '%s  %s\n' 0122e41f052afb28b0d5c3c6dc88663452a0d3c3d1b2982a1095c601a9940647 "$W/project/SHA256SUMS" | sha256sum --strict -c -
+          cd "$W/project"
+          python3 scripts/reborn/verify_direct_source.py
+      - name: Attach full source without changing previous release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Ahaozpj/VTLite-Reborn
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/n402"
+          TAG=v4991-cp371
+          NAME=VTLite_Reborn_v4991_N402_Full_Public_Source.zip
+          A="$W/$NAME"
+          H=$(sha256sum "$A" | cut -d' ' -f1)
+          S=$(stat -c '%s' "$A")
+          test "$S" -gt 180000000
+          test "$S" -lt 200000000
+          gh api "repos/$GH_REPO/releases/tags/$TAG" > "$W/before.json"
+          python3 - "$W/before.json" "$NAME" "$H" "$S" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]));n,h,s=sys.argv[2:]
+          assert r['id']==471273991 and r['tag_name']=='v4991-cp371' and r['prerelease'] and not r['draft']
+          expected={'VTLite_Reborn_v4991.apk':(81096064,'be4894494d05b4a366ff0d2e378010cc1fbf00ef836416a67ef1dc0e994a304a'),'VTLite_Reborn_v4991_Diagnostic_Source.zip':(141687,'fd8e521b9e8ead1ee632099ea4f58e30c0f972bddfd5d44f4de07f789a1ba278'),'VTLite_Reborn_v4991_Extended_Source.zip':(705862,'97821ba457d4175024a6b06ebfc390c6ca02d2c1a88a087cb4246a636695cdb9'),'VTLite_Reborn_v4991_Source_Reconstruction_N388.zip':(11697190,'67c21c04dca7a3698a9f5fa68b4473d21fb14fe0290425ccf509a1e07256c368'),'VTLite_Reborn_v4991_N401_Public_Source_Upgrade.zip':(150656,'a1dd0ae107f7a0391efc82da9226d3f0a41a77e5896a7c895686a3b3cd3571bb')}
+          a={x['name']:(x['size'],x['digest']) for x in r['assets']}
+          assert all(a.get(k)==(size,'sha256:'+digest) for k,(size,digest) in expected.items())
+          if n in a: assert a[n]==(int(s),'sha256:'+h)
+          print('PASS: existing release and five pinned assets')
+          PY
+          if ! jq -e --arg n "$NAME" '.assets | any(.name == $n)' "$W/before.json" >/dev/null; then
+            gh release upload "$TAG" "$A" --repo "$GH_REPO"
+          fi
+          gh api "repos/$GH_REPO/releases/tags/$TAG" > "$W/after.json"
+          python3 - "$W/before.json" "$W/after.json" "$NAME" "$H" "$S" "$W/notes.json" <<'PY'
+          import json,sys
+          b,a=(json.load(open(p)) for p in sys.argv[1:3]);n,h,s,out=sys.argv[3:]
+          key=lambda x:(x['id'],x['size'],x['digest'])
+          old={x['name']:key(x) for x in b['assets']};new={x['name']:key(x) for x in a['assets']}
+          assert a['id']==b['id'] and a['tag_name']==b['tag_name'] and a['prerelease']==b['prerelease']
+          assert all(new.get(k)==v for k,v in old.items()) and new[n][1:]==(int(s),'sha256:'+h)
+          marker='## N402 — полный исходный проект'
+          body=a.get('body') or ''
+          if marker not in body:
+              body=body.rstrip()+'\n\n'+marker+'\n\n'+f'[Полный архив исходников N402](https://github.com/Ahaozpj/VTLite-Reborn/releases/download/v4991-cp371/{n}) — {s} байт. SHA-256: `{h}`. Самостоятельный проект Java + Smali, 55 430 файлов, исходный APK для сборки не нужен. Включены Rust-исходники и vendor. Удалены два унаследованных значения Google API Key и закрытые отчёты/ссылки. Проверена полная сборка без подписи, 41 680 классов, 20 887 ID ресурсов, 400 тестов; функции Google, требующие ключей, могут быть ограничены. APK релиза не заменён.\n'
+          json.dump({'body':body},open(out,'w'),ensure_ascii=False)
+          print('PASS: full source attached, prior asset hashes unchanged')
+          PY
+          gh api --method PATCH "repos/$GH_REPO/releases/471273991" --input "$W/notes.json" --jq '.id'
+          gh api "repos/$GH_REPO/releases/tags/$TAG" --jq '.body | contains("## N402 — полный исходный проект")' | grep -Fx true
