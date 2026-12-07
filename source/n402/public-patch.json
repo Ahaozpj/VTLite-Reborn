@@ -1,0 +1,139 @@
+{
+  "base_manifest_sha256": "9b8d4bdac33cf563e054758df0c32de8abf3aebcc08353b237ff7a8063d47bb2",
+  "new_files": {
+    "verification/N402-public-build.json": "{\n  \"baseline_unsigned_apk_sha256\": \"ca90f2c68b0d919fe026727e4fbcd77d88f6e751a54d01ea11ef7fc3fe2d23ac\",\n  \"build\": \"PASS\",\n  \"classes\": 41680,\n  \"device_tested\": false,\n  \"n402\": true,\n  \"pattern_screen\": \"known credential and private-link patterns, not comprehensive audit\",\n  \"payload_changes\": [\n    \"AndroidManifest.xml\",\n    \"resources.arsc\"\n  ],\n  \"privacy_checks\": 400,\n  \"public_unsigned_apk_sha256\": \"fad9e3607569bb3de2a38c524e5eff3977de71ccc5bcbd28928b6f6faa3fd772\",\n  \"resource_ids\": 20887,\n  \"signed\": false,\n  \"unchanged_payload_entries\": 13133\n}\n"
+  },
+  "patches": {
+    "README.md": {
+      "after": "6f1908c7758515554c583fde7a935f3c88574dac58465399e6eef3dd6d0f253f",
+      "before": "06d0a131ea19c3ed2cf22b0966313e0977e6cfcfd0c5bcb71a3903251d2fd09f",
+      "text": "# VTLite Reborn v4991 \u2014 N402 full source project\n\n\u041f\u043e\u043b\u043d\u044b\u0439 \u043f\u0440\u043e\u0435\u043a\u0442 Java + Smali, \u043d\u0435 \u043f\u0430\u0442\u0447 \u0438 \u043d\u0435 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0442 \u0440\u0435\u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0446\u0438\u0438. \u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 APK \u0438 \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 ZIP \u0434\u043b\u044f \u0441\u0431\u043e\u0440\u043a\u0438 \u043d\u0435 \u0442\u0440\u0435\u0431\u0443\u044e\u0442\u0441\u044f. \u041f\u0443\u0431\u043b\u0438\u0447\u043d\u044b\u0439 N402 \u0441\u043e\u0434\u0435\u0440\u0436\u0438\u0442 \u0438\u0441\u0445\u043e\u0434\u043d\u044b\u0439 \u043a\u043e\u0434 N400, \u043a\u043e\u043c\u043f\u0438\u043b\u044f\u0442\u043e\u0440\u044b Smali, \u0440\u0435\u0441\u0443\u0440\u0441\u044b, \u043d\u0430\u0442\u0438\u0432\u043d\u044b\u0435 \u0431\u0438\u043d\u0430\u0440\u043d\u0438\u043a\u0438, \u0438\u0441\u0445\u043e\u0434\u043d\u044b\u0439 Rust-\u043c\u043e\u0434\u0443\u043b\u044c \u0438 \u0435\u0433\u043e \u0437\u0430\u043a\u0440\u0435\u043f\u043b\u0451\u043d\u043d\u044b\u0435 vendored-\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438. \u041f\u0440\u0438\u0432\u0430\u0442\u043d\u044b\u0435 \u043e\u0442\u0447\u0451\u0442\u044b \u0438 \u0441\u0441\u044b\u043b\u043a\u0438 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b. \u0414\u0432\u0430 \u0443\u043d\u0430\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f Google API Key \u0437\u0430\u043c\u0435\u043d\u0435\u043d\u044b \u043d\u0430 `REBORN_GOOGLE_API_KEY_NOT_CONFIGURED`. \u041a\u0430\u0440\u0442\u044b \u0438 \u0434\u0440\u0443\u0433\u0438\u0435 \u0444\u0443\u043d\u043a\u0446\u0438\u0438, \u0437\u0430\u0432\u0438\u0441\u044f\u0449\u0438\u0435 \u043e\u0442 \u044d\u0442\u0438\u0445 \u043a\u043b\u044e\u0447\u0435\u0439, \u043c\u043e\u0433\u0443\u0442 \u043d\u0435 \u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c; \u043d\u0435 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0439\u0442\u0435 \u0447\u0443\u0436\u0438\u0435 \u043a\u043b\u044e\u0447\u0438. \u0414\u043b\u044f \u0442\u043e\u0447\u043d\u043e\u0439 \u0441\u0431\u043e\u0440\u043a\u0438 \u0441 \u0441\u043e\u0431\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u0439 \u043a\u043e\u043d\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0435\u0439 \u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u0442\u044c \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043e\u0447\u043d\u044b\u0445 \u0445\u0435\u0448\u0435\u0439 \u0440\u0435\u0441\u0443\u0440\u0441\u043e\u0432. \u041d\u0435 \u0432\u043a\u043b\u044e\u0447\u0430\u0439\u0442\u0435 \u0440\u0435\u0430\u043b\u044c\u043d\u044b\u0435 \u043a\u043b\u044e\u0447\u0438 \u0438 \u0434\u0430\u043d\u043d\u044b\u0435 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u043e\u0432 \u0432 \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u044b\u0435 \u0444\u0430\u0439\u043b\u044b.\n\n## Build (Linux x86_64)\n\nPython 3.11+, JDK 17 (Gradle), JDK 21 (source compiler), Gradle 7.5.1, Android SDK platform 32, Android Build Tools 35.0.0. Install trusted toolchain distributions separately; the project checks exact artifact hashes. No signing material is included. The Android framework resource APK under scripts/framework is a compiler input, not a prior client build.\n\n```sh\nsha256sum --strict -c SHA256SUMS\npython3 scripts/reborn/verify_direct_source.py\nexport JAVA_HOME=/absolute/path/jdk17\nexport REBORN_BUILD_JDK=/absolute/path/jdk21\nexport REBORN_ANDROID_JAR=/absolute/path/android-sdk/platforms/android-32/android.jar\nexport REBORN_BUILD_TOOLS=/absolute/path/android-sdk/build-tools/35.0.0\nexport REBORN_D8_JAR=\"$REBORN_BUILD_TOOLS/lib/d8.jar\"\n/path/to/gradle-7.5.1/bin/gradle --offline --no-daemon --console=plain assemble\nsha256sum build/reborn-clean-editable-unsigned/UNSIGNED-EDIT-QA.apk\n```\n\nExpected unsigned N402 SHA-256: `fad9e3607569bb3de2a38c524e5eff3977de71ccc5bcbd28928b6f6faa3fd772`. The signed release APK is unchanged and has a different hash. 41,680 class definitions, 20,887 resource IDs, 11 DEX, 13,135 ZIP entries. Full clean build and 400 synthetic privacy checks passed. The two resource entries differ from private N400; all other APK payload entries match. No signing, installation or physical-device testing was performed for N402.\n\nAGP 7.4.2 is available via `assembleRebornAgpUnsigned` using JDK 17 and a trusted prepopulated Gradle cache (see development/agp-bridge). N402 was tested with the default Gradle pipeline, not the AGP variant. For controlled edits use `assembleRebornEditedUnsigned` and approved plans. This is a hybrid reconstructed project, not the original proprietary Java/C++ source or a conventional unrestricted Android Studio project. Rust candidate-only builds use `scripts/reborn/native_effects.py`, `tools/native/vendor.tar.gz`, Rust 1.92.0 and Android NDK 25.2.9519653. Production packaging retains the original native binaries. 34 other native libraries remain prebuilt. The private CP204 signer is separate.\n\nThird-party material remains subject to its respective rights and notices. No universal license or endorsement by VK or the original VTLite maintainers is asserted. The source archive is provided by the project maintainer; verify applicable rights before further distribution. The original signed APK and existing release files have not been replaced.\n",
+      "type": "text"
+    },
+    "migration/n381/compiled-resource-lock.json": {
+      "after": "328dd69c2848a52437ce5ee9f3d7e0d4afbe1849615d6e0b20512653eb9892d5",
+      "before": "dc7d677cd3aa49c90e7f22528859f76d22abaae8bc8d0b27a8ca58d2bb82d8b2",
+      "edits": [
+        [
+          [
+            "entries",
+            "AndroidManifest.xml",
+            "built_sha256"
+          ],
+          "7f0305842cb8fd3132f1ea4e0fdfb50079f8ce29c66f612fa2988779d4218289",
+          "03af438edf4ed5819da7486e4d363ce00c7e9c58c8aaee14fe4d36b83002db7b"
+        ],
+        [
+          [
+            "entries",
+            "AndroidManifest.xml",
+            "normalized_xml_sha256"
+          ],
+          "25500cea239fa8d5afc9e4ff3b424fabeab0abb1c5ed7a56502327eb14d4e2c5",
+          "7346d8898e9341f10149a82cdbbaaeabfb4136c18b3f0ad957fc932c8d660c50"
+        ],
+        [
+          [
+            "entries",
+            "resources.arsc",
+            "built_sha256"
+          ],
+          "a5962763c1add6fc147e87bfe953da8b46a7fb3c7b99fa40b29a7b32c9676141",
+          "0694e9e756f7c54502221e444e429f0c66c575b88eb67087bda61d84b213bb2e"
+        ],
+        [
+          [
+            "table_dump_sha256"
+          ],
+          "5fb57b92a09780cb5d4acc57535f99eb229999de1c93f565e51d766218515020",
+          "d838ee0da9e7aaf03bdbd38a006eb4027f055f498e9e82cc8c6100d5378869b4"
+        ]
+      ],
+      "type": "json"
+    },
+    "migration/n381/source-lock.json": {
+      "after": "0cc2eb57e2ed207f7c4fb68cb1250a5d10eb03ce64debafa7b03c0f3aa87a37c",
+      "before": "2eec088d736ed6dc88995d157b0ddae689422d115e30232be0a71c581e5f8572",
+      "edits": [
+        [
+          [
+            "AndroidManifest.xml"
+          ],
+          "cbb518d51219383135cab12d8099658c813a4e17983046cbf17ef830e663965d",
+          "eee65949a2cd6af9db021c397172c8b3b3c05157dd4a8ad6522c33660efb23be"
+        ],
+        [
+          [
+            "res/values/strings.xml"
+          ],
+          "b89432766c1b6ff18aaf69e99fd3373d8c3e0fbf4c89a229c349a3167950b0d1",
+          "1e18635d61a6abfcb09b323fb5f24e9263c48d46a1935f512c3e5f6936eee130"
+        ]
+      ],
+      "type": "json"
+    },
+    "migration/n382/effective-source-lock.json": {
+      "after": "1efc24f5121a6e492efba2d1f57b6c249a5bb63a5429e194f83e1f47d6df419c",
+      "before": "9b06834dec929647abb400347c8a0ee756472ab772230d10942cffb2877ab877",
+      "edits": [
+        [
+          [
+            "smali/AndroidManifest.xml"
+          ],
+          "cbb518d51219383135cab12d8099658c813a4e17983046cbf17ef830e663965d",
+          "eee65949a2cd6af9db021c397172c8b3b3c05157dd4a8ad6522c33660efb23be"
+        ],
+        [
+          [
+            "smali/res/values/strings.xml"
+          ],
+          "b89432766c1b6ff18aaf69e99fd3373d8c3e0fbf4c89a229c349a3167950b0d1",
+          "1e18635d61a6abfcb09b323fb5f24e9263c48d46a1935f512c3e5f6936eee130"
+        ]
+      ],
+      "type": "json"
+    },
+    "migration/n382/resource-table-blocks.json": {
+      "after": "14dba086dc5f2d94a2038cc73d418e8e046438b2b22718e1997c8c5b8f020e3e",
+      "before": "f0702cd6e83471eaa3d5b329cd0d9f6d3331c0d303047df79b92cdc72c31a4bc",
+      "edits": [
+        [
+          [
+            "blocks",
+            "0x7f1204f1",
+            "sha256"
+          ],
+          "c517bb4c742d64992223c8602a37b4c0b9f3af42dadea02d9e0ee58d382fb98d",
+          "b478ba4fe8eb8cd66b1b10792971bee1c6dbbeb997f3d5f5fde30cfc2416ba2a"
+        ]
+      ],
+      "type": "json"
+    },
+    "scripts/reborn/editable_project.py": {
+      "after": "8936bb47d2dcaffefa0ce96502792b2e0ae932cb6a32d045e5401018c3add44d",
+      "before": "974cc188c7b17a1db3f22e14bec183ed050061467c74af2c09870b6652cbda81",
+      "new": "fad9e3607569bb3de2a38c524e5eff3977de71ccc5bcbd28928b6f6faa3fd772",
+      "old": "ca90f2c68b0d919fe026727e4fbcd77d88f6e751a54d01ea11ef7fc3fe2d23ac",
+      "type": "replace"
+    },
+    "scripts/reborn/portable_build.py": {
+      "after": "42c54511320c4db4bafa082420c59b78176012b87ff0f2717c11c862565a953a",
+      "before": "b7a45fefee67b36b2f1e9ade4f1018e01fda54aaf47edad744ca426feb3a61a1",
+      "new": "fad9e3607569bb3de2a38c524e5eff3977de71ccc5bcbd28928b6f6faa3fd772",
+      "old": "ca90f2c68b0d919fe026727e4fbcd77d88f6e751a54d01ea11ef7fc3fe2d23ac",
+      "type": "replace"
+    },
+    "smali/AndroidManifest.xml": {
+      "after": "eee65949a2cd6af9db021c397172c8b3b3c05157dd4a8ad6522c33660efb23be",
+      "before": "cbb518d51219383135cab12d8099658c813a4e17983046cbf17ef830e663965d",
+      "type": "redact"
+    },
+    "smali/res/values/strings.xml": {
+      "after": "1e18635d61a6abfcb09b323fb5f24e9263c48d46a1935f512c3e5f6936eee130",
+      "before": "b89432766c1b6ff18aaf69e99fd3373d8c3e0fbf4c89a229c349a3167950b0d1",
+      "type": "redact"
+    }
+  },
+  "public_manifest_sha256": "0122e41f052afb28b0d5c3c6dc88663452a0d3c3d1b2982a1095c601a9940647",
+  "vendor_sha256": "f2ad811488ca7a89085f966fb2fbe51295a174f7133305b4f66cf017593c5e2d"
+}
