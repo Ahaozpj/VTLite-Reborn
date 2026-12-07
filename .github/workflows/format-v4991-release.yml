@@ -1,0 +1,42 @@
+name: Format v4991 release notes
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/format-v4991-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: Ahaozpj/VTLite-Reborn
+    steps:
+      - name: Verify pinned release, update presentation only, verify assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/releases/471273991" > before.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('before.json'))
+          assert r['tag_name']=='v4991-cp371' and not r['draft'] and r['prerelease']
+          expected={841350987:'be4894494d05b4a366ff0d2e378010cc1fbf00ef836416a67ef1dc0e994a304a',841342994:'fd8e521b9e8ead1ee632099ea4f58e30c0f972bddfd5d44f4de07f789a1ba278',841413158:'97821ba457d4175024a6b06ebfc390c6ca02d2c1a88a087cb4246a636695cdb9',843782418:'a1dd0ae107f7a0391efc82da9226d3f0a41a77e5896a7c895686a3b3cd3571bb',843880277:'b165d56d9ee1d014889a1fb1b3bed431cb276470e05f8c484d6673883ae9e2d3',842275650:'67c21c04dca7a3698a9f5fa68b4473d21fb14fe0290425ccf509a1e07256c368'}
+          assert {a['id']:a['digest'].removeprefix('sha256:') for a in r['assets']}==expected
+          PY
+          gh api "repos/$REPO/contents/releases/v4991-RELEASE-NOTES.md?ref=ef5d84fcaa83ecde8b7892eec39211179361a8a0" --jq .content | base64 -d > notes.md
+          test -s notes.md
+          gh api --method PATCH "repos/$REPO/releases/471273991" -f 'name=VTLite Reborn v4991 — диагностика и исходный проект N402' -F body=@notes.md > after.json
+          python3 - <<'PY'
+          import json
+          before=json.load(open('before.json'))
+          after=json.load(open('after.json'))
+          def assets(r):
+              return sorted((a['id'],a['name'],a['size'],a['digest']) for a in r['assets'])
+          assert assets(before)==assets(after)
+          for k in ('id','tag_name','draft','prerelease'):
+              assert before[k]==after[k]
+          assert after['body']==open('notes.md').read()
+          print('PASS: release notes updated; all six assets and release flags unchanged')
+          PY
