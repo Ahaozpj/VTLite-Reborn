@@ -1,0 +1,83 @@
+name: N401 publish audited source reconstruction upgrade
+on:
+  push:
+    branches: [qa/n401-public-source]
+    paths: ['.github/workflows/n401-publish-source.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Ahaozpj/VTLite-Reborn' && github.ref == 'refs/heads/qa/n401-public-source' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: source/releases/v4991-cp371
+      - name: Verify and attach only the audited N401 ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Ahaozpj/VTLite-Reborn
+        run: |
+          set -euo pipefail
+          TAG=v4991-cp371
+          NAME=VTLite_Reborn_v4991_N401_Public_Source_Upgrade.zip
+          ARCHIVE="source/releases/$TAG/$NAME"
+          HASH=a1dd0ae107f7a0391efc82da9226d3f0a41a77e5896a7c895686a3b3cd3571bb
+          printf '%s  %s\n' "$HASH" "$ARCHIVE" | sha256sum --strict -c -
+          test "$(stat -c '%s' "$ARCHIVE")" = 150656
+          unzip -tq "$ARCHIVE"
+          W="$RUNNER_TEMP/n401"
+          mkdir -p "$W"
+          gh api "repos/$GH_REPO/releases/tags/$TAG" > "$W/before.json"
+          python3 - "$W/before.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['id']==471273991 and r['tag_name']=='v4991-cp371' and r['prerelease'] and not r['draft']
+          expected={
+            'VTLite_Reborn_v4991.apk':(81096064,'be4894494d05b4a366ff0d2e378010cc1fbf00ef836416a67ef1dc0e994a304a'),
+            'VTLite_Reborn_v4991_Diagnostic_Source.zip':(141687,'fd8e521b9e8ead1ee632099ea4f58e30c0f972bddfd5d44f4de07f789a1ba278'),
+            'VTLite_Reborn_v4991_Extended_Source.zip':(705862,'97821ba457d4175024a6b06ebfc390c6ca02d2c1a88a087cb4246a636695cdb9'),
+            'VTLite_Reborn_v4991_Source_Reconstruction_N388.zip':(11697190,'67c21c04dca7a3698a9f5fa68b4473d21fb14fe0290425ccf509a1e07256c368')
+          }
+          a={x['name']:(x['size'],x['digest']) for x in r['assets']}
+          assert all(a.get(n)==(s,'sha256:'+h) for n,(s,h) in expected.items())
+          n='VTLite_Reborn_v4991_N401_Public_Source_Upgrade.zip'
+          if n in a: assert a[n]==(150656,'sha256:a1dd0ae107f7a0391efc82da9226d3f0a41a77e5896a7c895686a3b3cd3571bb')
+          print('PASS: existing release and all four pinned assets verified')
+          PY
+          if ! jq -e --arg n "$NAME" '.assets | any(.name == $n)' "$W/before.json" >/dev/null; then
+            gh release upload "$TAG" "$ARCHIVE" --repo "$GH_REPO"
+          fi
+          gh api "repos/$GH_REPO/releases/tags/$TAG" > "$W/after.json"
+          python3 - "$W/before.json" "$W/after.json" <<'PY'
+          import json,sys
+          b,a=(json.load(open(p)) for p in sys.argv[1:])
+          key=lambda x:(x['id'],x['size'],x['digest'])
+          old={x['name']:key(x) for x in b['assets']}
+          new={x['name']:key(x) for x in a['assets']}
+          assert a['id']==b['id'] and a['tag_name']==b['tag_name'] and a['prerelease']==b['prerelease']
+          assert all(new.get(n)==v for n,v in old.items())
+          assert new['VTLite_Reborn_v4991_N401_Public_Source_Upgrade.zip'][1:]==(150656,'sha256:a1dd0ae107f7a0391efc82da9226d3f0a41a77e5896a7c895686a3b3cd3571bb')
+          print('PASS: N401 attached; all existing asset IDs, hashes and sizes unchanged')
+          PY
+      - name: Append verified source-upgrade note without changing APK or tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Ahaozpj/VTLite-Reborn
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/n401"
+          gh api "repos/$GH_REPO/releases/tags/v4991-cp371" > "$W/current.json"
+          python3 - "$W/current.json" "$W/notes.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          marker='## N401 — обновление восстановления исходников'
+          body=r.get('body') or ''
+          if marker not in body:
+              body=body.rstrip()+'\n\n'+marker+'\n\n'+'[N401 Public Source Upgrade](https://github.com/Ahaozpj/VTLite-Reborn/releases/download/v4991-cp371/VTLite_Reborn_v4991_N401_Public_Source_Upgrade.zip) — 150 656 байт. SHA-256: `a1dd0ae107f7a0391efc82da9226d3f0a41a77e5896a7c895686a3b3cd3571bb`. Дополняет N388 и локально восстанавливает редактируемое дерево, совместимое с N400. 54 379 активных файлов, 41 680 определений классов, 20 887 ID ресурсов; чистая офлайн-сборка совпала с неподписанным N383. Это не полный приватный архив 186,2 МБ: унаследованные код и ресурсы, приватные отчёты и закрытый Rust vendor исключены. APK и статус Pre-release не изменены.\n'
+          json.dump({'body':body},open(sys.argv[2],'w'),ensure_ascii=False)
+          PY
+          gh api --method PATCH "repos/$GH_REPO/releases/471273991" --input "$W/notes.json" --jq '.id'
+          gh api "repos/$GH_REPO/releases/tags/v4991-cp371" --jq '.body | contains("## N401 — обновление восстановления исходников")' | grep -Fx true
