@@ -49,3 +49,7 @@ N388 не меняет опубликованный APK CP371, не выпуск
 ## Доступность
 
 Проверенный [архив N388](https://github.com/Ahaozpj/VTLite-Reborn/releases/download/v4991-cp371/VTLite_Reborn_v4991_Source_Reconstruction_N388.zip) опубликован в [Assets релиза v4991-cp371](https://github.com/Ahaozpj/VTLite-Reborn/releases/tag/v4991-cp371). 6 декабря 2026 года размер и SHA-256 опубликованного файла сверены по метаданным GitHub Releases. Ранее опубликованные исходники и APK сохранены.
+
+### N401 — обновление восстановления исходников
+
+[Скачать N401 Public Source Upgrade](https://github.com/Ahaozpj/VTLite-Reborn/releases/download/v4991-cp371/VTLite_Reborn_v4991_N401_Public_Source_Upgrade.zip) (150 656 байт) — дополнение к N388, локально формирующее редактируемое дерево, совместимое с N400. SHA-256: `a1dd0ae107f7a0391efc82da9226d3f0a41a77e5896a7c895686a3b3cd3571bb`. Проверена самостоятельная офлайн-сборка из полученного дерева. Это не полный приватный архив N400 на 186,2 МБ: сторонние исходники и ресурсы восстанавливаются локально, закрытый Rust vendor и приватные отчёты исключены. APK сохранён без изменений.
