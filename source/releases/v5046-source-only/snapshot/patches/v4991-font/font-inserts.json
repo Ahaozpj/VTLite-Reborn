@@ -1,0 +1,76 @@
+[
+  {
+    "path": "dex3/com/vk/newsfeed/views/WrapContentAutoSizingTextView.smali",
+    "before": "774742ac52c3b595ba713faca901004576010fec4543993455a20340c6d8d129",
+    "after": "a9d04796257ab02927b26638efa425ba5fa85d0b29c0f8b35615fed08e116644",
+    "insert": [
+      [
+        146,
+        [
+          "    if-lez v0, :cond_10\n",
+          "\n",
+          "    if-le v1, v0, :cond_10\n",
+          "\n",
+          "    if-lez v2, :cond_10\n",
+          "\n"
+        ]
+      ],
+      [
+        148,
+        [
+          "    :cond_10\n"
+        ]
+      ],
+      [
+        162,
+        [
+          "    if-lez v0, :cond_c\n",
+          "\n"
+        ]
+      ],
+      [
+        169,
+        [
+          "    :cond_c\n"
+        ]
+      ]
+    ]
+  },
+  {
+    "path": "dex4/com/vk/photogallery/view/WrapContentAutoSizingTextView.smali",
+    "before": "f895b97fc5f479395d53a6b1dfc0cbbf2309c6f6ba5369d111b8ad7ae1615e4b",
+    "after": "df80ef44118d53440e7ea57e9caf5e15d2576588a2f87bb5837370c214636c35",
+    "insert": [
+      [
+        146,
+        [
+          "    if-lez v0, :cond_10\n",
+          "\n",
+          "    if-le v1, v0, :cond_10\n",
+          "\n",
+          "    if-lez v2, :cond_10\n",
+          "\n"
+        ]
+      ],
+      [
+        148,
+        [
+          "    :cond_10\n"
+        ]
+      ],
+      [
+        162,
+        [
+          "    if-lez v0, :cond_c\n",
+          "\n"
+        ]
+      ],
+      [
+        169,
+        [
+          "    :cond_c\n"
+        ]
+      ]
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+package org.vtlite.reborn.diagnostics;
+public final class TestPalette {
+ public static void main(String[] args){int checks=0;for(int theme=0;theme<3;theme++)for(int accent:new int[]{0,0xff000000,0xffffffff,0xff9288ee,0xffff0000,0x8800ffff,0xff717171}){DiagnosticPalette p=new DiagnosticPalette(theme!=0,theme==2,accent);for(int[] pair:new int[][]{{p.text,p.surface},{p.secondary,p.surface},{p.text,p.button},{p.disabledText,p.disabledButton},{p.disabledText,p.surface},{p.accent,p.surface},{p.accent,p.button}}){if(DiagnosticPalette.contrast(pair[0],pair[1])<4.5)throw new AssertionError(theme+" contrast "+DiagnosticPalette.contrast(pair[0],pair[1]));checks++;}if(DiagnosticPalette.contrast(p.outline,p.surface)<3)throw new AssertionError("radio outline");checks++;if(theme==2&&p.surface!=0xff000000)throw new AssertionError("AMOLED");checks++;}System.out.println(checks+" palette checks PASS");}
+}

@@ -1,0 +1,523 @@
+{
+  "counts": {
+    "ADD": 17,
+    "DOC": 5,
+    "EXTERNAL": 10,
+    "HOLD_EXACT": 3,
+    "HOLD_UNREVIEWED_ID64_PATHS": 33,
+    "KEEP": 22,
+    "REMOVE": 0,
+    "UPDATE": 5
+  },
+  "delta_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+  "external": {
+    "N388": "67c21c04dca7a3698a9f5fa68b4473d21fb14fe0290425ccf509a1e07256c368",
+    "N401": "a1dd0ae107f7a0391efc82da9226d3f0a41a77e5896a7c895686a3b3cd3571bb",
+    "N402": {
+      "bytes": 186034737,
+      "manifest_sha256": "0122e41f052afb28b0d5c3c6dc88663452a0d3c3d1b2982a1095c601a9940647",
+      "reference": "https://github.com/Ahaozpj/VTLite-Reborn/releases/tag/v4991-cp371",
+      "sha256": "b165d56d9ee1d014889a1fb1b3bed431cb276470e05f8c484d6673883ae9e2d3"
+    },
+    "VKCOM MIT notice": "2ab02c8ac6c42020b177a5c56bcc2304981dcf102b7374aa24ece44ce4660d24",
+    "VKCOM bug_24.svg": "338754064029ccc764db2ab5ef64c4f39dd5b64896d6a29b65dbeb9e25a251bd",
+    "VTosters Lite v1.1.6": "ef1f68d1a3d3282841a622f62767fb6aa25e427ee3b82e9e6dc3c45b9a9df884",
+    "android.jar": "173d24a7b972769008d3c789073c21b3be6a8ecdbf946bacb9ef261b70fdfa54",
+    "baksmali 3.0.10": "37ae4a41a8886e15c20b8362fa4250f96bbdb55e1a608199ad8b5dff068b588f",
+    "d8.jar": "305622ad00535684534eb8f742cbf5e628a9abc09d8ea4d39d1babb95bf0cee5",
+    "smali 3.0.10": "32fa0e88a6c397b3922201adf5f3e534fbaed5a663c71d0c558c3ddce0af844a"
+  },
+  "files": {
+    "BUILD.ru.md": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "Cumulative release documentation",
+      "sha256": "e896f1a79cbe9643f4ead26749fe540648a5c569d55677bd131e801f72d16831",
+      "size": 6073,
+      "status": "DOC",
+      "target_evidence": "Not APK payload"
+    },
+    "CHANGELOG.ru.md": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "Cumulative release documentation",
+      "sha256": "19ba525687312e5e93709a6401285b194ad176cbf44aefe190aab8f11acf8db4",
+      "size": 3196,
+      "status": "DOC",
+      "target_evidence": "Not APK payload"
+    },
+    "NOTICE.md": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "Cumulative release documentation",
+      "sha256": "210aac9fd01732b308addd882eb8b1bcb044444f5d7901c17c822119116c1c7b",
+      "size": 1541,
+      "status": "DOC",
+      "target_evidence": "Not APK payload"
+    },
+    "README.ru.md": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "Cumulative release documentation",
+      "sha256": "4a0b73ada3979f2a7ad2ce8bb3855a30345447d35609786861af51885b7e06b1",
+      "size": 1336,
+      "status": "DOC",
+      "target_evidence": "Not APK payload"
+    },
+    "alternatives/java/org/vtlite/reborn/experimental/ExperimentalIcon.java": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:java/org/vtlite/reborn/experimental/ExperimentalIcon.java",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "8aa2d8a2271f16986bc2776fc34263bb0960bdf51dfcd075522b79b46acec4e6",
+      "size": 1353,
+      "status": "ADD",
+      "target_evidence": "R1 accepted owned source/splice correspondence; R2/R3 preserved"
+    },
+    "app/src/main/java/org/vtlite/reborn/diagnostics/DiagnosticPalette.java": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:app/src/main/java/org/vtlite/reborn/diagnostics/DiagnosticPalette.java",
+      "parent_sha256": "6478e8edc0db01c78403017f47863dcd492688b3b2b51057cf148412e2ddd126",
+      "sha256": "6478e8edc0db01c78403017f47863dcd492688b3b2b51057cf148412e2ddd126",
+      "size": 1274,
+      "status": "KEEP",
+      "target_class_sha256": "01bafa9b014300bbfbb71b5675a6c3cf4666b5d78b3e77cedae7bf13bbeeb819",
+      "target_evidence": "N402 Java compiled with javac/D8; normalized class exactly matches frozen v5046 (DEX11)"
+    },
+    "app/src/main/java/org/vtlite/reborn/diagnostics/DiagnosticPlayback.java": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:app/src/main/java/org/vtlite/reborn/diagnostics/DiagnosticPlayback.java",
+      "parent_sha256": "c42692cfa87c597b60b5dc927a48c0bb7c738c5f44d9ac4489775bb1fbd785e4",
+      "sha256": "c42692cfa87c597b60b5dc927a48c0bb7c738c5f44d9ac4489775bb1fbd785e4",
+      "size": 994,
+      "status": "KEEP",
+      "target_class_sha256": "bd9bde3b99030ddf796da1f69b56208a4c44b28414447343a2e65b83c8fdad9d",
+      "target_evidence": "N402 Java compiled with javac/D8; normalized class exactly matches frozen v5046 (DEX11)"
+    },
+    "patches/qa5038/apply_hooks.py": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:apply_hooks.py",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "bf9fecaaec732cd01f8263c15b1d4879ef111449fcf103b2d4ce60bbb04d6fca",
+      "size": 2761,
+      "status": "UPDATE",
+      "target_evidence": "R1 accepted owned source/splice correspondence; R2/R3 preserved"
+    },
+    "patches/qa5038/hook-plans.json": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:hook-plans.json",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "8abd293cbfa8032b39843c2e1a11c554704b9426eea397a3b2ca5a0ebaa18825",
+      "size": 10051,
+      "status": "UPDATE",
+      "target_evidence": "R1 accepted owned source/splice correspondence; R2/R3 preserved"
+    },
+    "patches/v4991-font/apply_font_guards.py": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:apply_font_guards.py",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "0aff1a940cfe2759b4461eb603c089479a428a40c0c1c389b20923d4d5cf953f",
+      "size": 1070,
+      "status": "UPDATE",
+      "target_evidence": "R3: N406/N436 and accepted scoped final check"
+    },
+    "patches/v4991-font/font-inserts.json": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:font-inserts.json",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "f9014893b3d60e6961808ffa9092bcee9c38f3c29ae5102785deff7f4108197d",
+      "size": 1494,
+      "status": "UPDATE",
+      "target_evidence": "R3: N406/N436 and accepted scoped final check"
+    },
+    "scripts/reborn/diagnostics/tests/TestPalette.java": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:scripts/reborn/diagnostics/tests/TestPalette.java",
+      "parent_sha256": "89188f2bc8029927b30fd7988d766d586a1262aecf43bf42c55af504137c5557",
+      "sha256": "89188f2bc8029927b30fd7988d766d586a1262aecf43bf42c55af504137c5557",
+      "size": 900,
+      "status": "KEEP",
+      "target_evidence": "N402 host test for carried-forward DiagnosticPalette; not APK payload"
+    },
+    "scripts/reborn/source_index.py": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:scripts/reborn/source_index.py",
+      "parent_sha256": "da35467287802c6286360583b4403720f186c6418ea41705e13c06fe2f3d0c13",
+      "sha256": "da35467287802c6286360583b4403720f186c6418ea41705e13c06fe2f3d0c13",
+      "size": 2621,
+      "status": "KEEP",
+      "target_evidence": "N402 companion tool; not APK payload"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/cover/CoverTrace.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:owned/org/vtlite/reborn/cover/CoverTrace.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "ce6b41db6a763674ca12e208df6b10ec00ea660a2d69bc2eeb1fc8eb5f81edea",
+      "size": 10366,
+      "status": "ADD",
+      "target_evidence": "R1 accepted owned source/splice correspondence; R2/R3 preserved"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/experimental/ExperimentalIcon.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:owned/org/vtlite/reborn/experimental/ExperimentalIcon.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "ffb84584b843356c6d0847a0616dd67e000a23c78e791f01da52f5422f7500eb",
+      "size": 4250,
+      "status": "ADD",
+      "target_evidence": "R1 accepted owned source/splice correspondence; R2/R3 preserved"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/experimental/ExperimentalSettingsEntry.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:owned/org/vtlite/reborn/experimental/ExperimentalSettingsEntry.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "71697860bd8e742a06176d48180ebcd2d492f2da710773eef3dfe1d4269aab2f",
+      "size": 10397,
+      "status": "ADD",
+      "target_evidence": "R1 accepted owned source/splice correspondence; R2/R3 preserved"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/experimental/ExperimentalSettingsFragment.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:owned/org/vtlite/reborn/experimental/ExperimentalSettingsFragment.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "7a50dd840385f9e656f8acfcd571d500b097a0bf94c7e5018553a8956a60cf4f",
+      "size": 2196,
+      "status": "ADD",
+      "target_evidence": "R1 accepted owned source/splice correspondence; R2/R3 preserved"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/r008/VideoModes$Api33.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex12/org/vtlite/reborn/r008/VideoModes$Api33.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "6782cc01a8d832d927e4c6d69470daa62177960358f26f5880de9eae990903b8",
+      "size": 887,
+      "status": "ADD",
+      "target_evidence": "R2 accepted historic scoped correspondence"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/r008/VideoModes$Session.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex12/org/vtlite/reborn/r008/VideoModes$Session.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "5064eef9e211f4913159899bfe7490d5c01103fbde6eaed12a91a0b877060b43",
+      "size": 44458,
+      "status": "ADD",
+      "target_evidence": "R2 accepted historic scoped correspondence"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/r008/VideoService$1.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex12/org/vtlite/reborn/r008/VideoService$1.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "c5bd019b03d1a061d885a01ee28752afbe9adb8e5aaf6f41833e32a355a8570a",
+      "size": 4561,
+      "status": "ADD",
+      "target_evidence": "R2 accepted historic scoped correspondence"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/r008/VideoService$Api26.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex12/org/vtlite/reborn/r008/VideoService$Api26.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "c890c36b96c8e6a20ab487649e5c93ae3d79e0d745463932fdec7c8101abf4ee",
+      "size": 1120,
+      "status": "ADD",
+      "target_evidence": "R2 accepted historic scoped correspondence"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/r008/VideoService.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex12/org/vtlite/reborn/r008/VideoService.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "7ab7821e1bf0bc6eb68614efe13c5342e1b904c3d782bf3c8440ae501ee5d27b",
+      "size": 29124,
+      "status": "ADD",
+      "target_evidence": "R2 accepted historic scoped correspondence"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/r017/PhotoReply.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex12/org/vtlite/reborn/r017/PhotoReply.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "374ffdd3919e9a79c00e65f938441547d2a9e05ecafc054341bf87f338623345",
+      "size": 6504,
+      "status": "ADD",
+      "target_evidence": "R2 accepted historic scoped correspondence"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/r017r2/MultipartWitness$State.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex12/org/vtlite/reborn/r017r2/MultipartWitness$State.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "792edab78d5cb0ad0259ee6d2c10d1498e043aca48ea89a5754452101534ffa5",
+      "size": 11615,
+      "status": "ADD",
+      "target_evidence": "R2 accepted historic scoped correspondence"
+    },
+    "smali/smali_classes12/org/vtlite/reborn/r017r2/MultipartWitness.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex12/org/vtlite/reborn/r017r2/MultipartWitness.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "6b84bab90fcdb23bc0fd8e28da9c79b7e24b2fc599cac77f0ea0d3e6b4ba1075",
+      "size": 14940,
+      "status": "ADD",
+      "target_evidence": "R2 accepted historic scoped correspondence"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP500HistoryRow.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/CP500HistoryRow.smali",
+      "parent_sha256": "4fc17681f415d7eaf86dfd279ad796f1a4f8fe5399998a226ed8dbff48d7b85b",
+      "sha256": "4fc17681f415d7eaf86dfd279ad796f1a4f8fe5399998a226ed8dbff48d7b85b",
+      "size": 1196,
+      "status": "KEEP",
+      "target_class_sha256": "4fc17681f415d7eaf86dfd279ad796f1a4f8fe5399998a226ed8dbff48d7b85b",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP522DialogIndex.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/CP522DialogIndex.smali",
+      "parent_sha256": "3245e5855f8546c6de579461532c2c423dd6d86332226cdbfd492592e592f786",
+      "sha256": "3245e5855f8546c6de579461532c2c423dd6d86332226cdbfd492592e592f786",
+      "size": 4701,
+      "status": "KEEP",
+      "target_class_sha256": "3245e5855f8546c6de579461532c2c423dd6d86332226cdbfd492592e592f786",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP525ListAdapter.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/CP525ListAdapter.smali",
+      "parent_sha256": "f49ea0671ac327118caca7cb6e4f675c523ecd3acef4a8dabe5626d85de43b95",
+      "sha256": "f49ea0671ac327118caca7cb6e4f675c523ecd3acef4a8dabe5626d85de43b95",
+      "size": 13224,
+      "status": "KEEP",
+      "target_class_sha256": "f49ea0671ac327118caca7cb6e4f675c523ecd3acef4a8dabe5626d85de43b95",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP525RowView.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N929 source overlay:overlay/d3/org/vtlite/reborn/id64/CP525RowView.smali",
+      "parent_sha256": "5c030cc155d6017a8df119e9e79e4e4b858c51f46160ea9aa23ebd217c83e44d",
+      "sha256": "2fddf8d555564eaa8dfdd6ab3ff29ea47bd567f232387954e3ca0b416fbf4d11",
+      "size": 21877,
+      "source_archive_sha256": "aa87b288a21866138ee1cd37751002588c6d205980bf708f9e18687c78c9c4f6",
+      "status": "UPDATE",
+      "target_class_sha256": "2fddf8d555564eaa8dfdd6ab3ff29ea47bd567f232387954e3ca0b416fbf4d11",
+      "target_evidence": "Historical N929 source equals normalized frozen v5046 DEX3; replaced N402 version"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP528ListScreen.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/CP528ListScreen.smali",
+      "parent_sha256": "8b78780821915da9813a3507bf3421d9b22649d6b99121f56931778be5d1c3b6",
+      "sha256": "8b78780821915da9813a3507bf3421d9b22649d6b99121f56931778be5d1c3b6",
+      "size": 18063,
+      "status": "KEEP",
+      "target_class_sha256": "8b78780821915da9813a3507bf3421d9b22649d6b99121f56931778be5d1c3b6",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP536ListMount.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/CP536ListMount.smali",
+      "parent_sha256": "4d655d08a901d78f557defc44f4631eeda5b742f83739d19ae58d9da6e12531c",
+      "sha256": "4d655d08a901d78f557defc44f4631eeda5b742f83739d19ae58d9da6e12531c",
+      "size": 7215,
+      "status": "KEEP",
+      "target_class_sha256": "4d655d08a901d78f557defc44f4631eeda5b742f83739d19ae58d9da6e12531c",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP537NativeTeardown.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/CP537NativeTeardown.smali",
+      "parent_sha256": "12a992ad37bce746b6d2e8cfffa691074291467949f8eec87759e7b1aff969bc",
+      "sha256": "12a992ad37bce746b6d2e8cfffa691074291467949f8eec87759e7b1aff969bc",
+      "size": 2374,
+      "status": "KEEP",
+      "target_class_sha256": "12a992ad37bce746b6d2e8cfffa691074291467949f8eec87759e7b1aff969bc",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP555PageHandoff.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/CP555PageHandoff.smali",
+      "parent_sha256": "bbdb579a9bd17a655924e413b6c78dfd42401210a49ea314db8862cace56446f",
+      "sha256": "bbdb579a9bd17a655924e413b6c78dfd42401210a49ea314db8862cace56446f",
+      "size": 8140,
+      "status": "KEEP",
+      "target_class_sha256": "bbdb579a9bd17a655924e413b6c78dfd42401210a49ea314db8862cace56446f",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP579Avatar.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/CP579Avatar.smali",
+      "parent_sha256": "9358cf8afd72bd7c671d319a5c418d55aab6acc6bb8b0e8d786ee5e36c4d2926",
+      "sha256": "9358cf8afd72bd7c671d319a5c418d55aab6acc6bb8b0e8d786ee5e36c4d2926",
+      "size": 5540,
+      "status": "KEEP",
+      "target_class_sha256": "9358cf8afd72bd7c671d319a5c418d55aab6acc6bb8b0e8d786ee5e36c4d2926",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/DialogPageModel$1.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/DialogPageModel$1.smali",
+      "parent_sha256": "2ee8529fb59ce8028fa71a237facc7b0ec722314804c16c1350267a61b3b8ace",
+      "sha256": "2ee8529fb59ce8028fa71a237facc7b0ec722314804c16c1350267a61b3b8ace",
+      "size": 364,
+      "status": "KEEP",
+      "target_class_sha256": "2ee8529fb59ce8028fa71a237facc7b0ec722314804c16c1350267a61b3b8ace",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/DialogPageModel$Page.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/DialogPageModel$Page.smali",
+      "parent_sha256": "14c5e725061d3c392d3412e47b6a71a0a9ee694a476d40f0f8644a1ce2eb5cb3",
+      "sha256": "14c5e725061d3c392d3412e47b6a71a0a9ee694a476d40f0f8644a1ce2eb5cb3",
+      "size": 5154,
+      "status": "KEEP",
+      "target_class_sha256": "14c5e725061d3c392d3412e47b6a71a0a9ee694a476d40f0f8644a1ce2eb5cb3",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/DialogPageModel$TitleState.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/DialogPageModel$TitleState.smali",
+      "parent_sha256": "3923230c17e2e5034bf7d5d73e748e3af46f36b58d19defb858956536dfce425",
+      "sha256": "3923230c17e2e5034bf7d5d73e748e3af46f36b58d19defb858956536dfce425",
+      "size": 5497,
+      "status": "KEEP",
+      "target_class_sha256": "3923230c17e2e5034bf7d5d73e748e3af46f36b58d19defb858956536dfce425",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/DialogPreviewScope$Screen.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/DialogPreviewScope$Screen.smali",
+      "parent_sha256": "a80dee7d20b4bf90d83b784719b917de04a332c7d0f68955ca0cf0d9b04fa36d",
+      "sha256": "a80dee7d20b4bf90d83b784719b917de04a332c7d0f68955ca0cf0d9b04fa36d",
+      "size": 556,
+      "status": "KEEP",
+      "target_class_sha256": "a80dee7d20b4bf90d83b784719b917de04a332c7d0f68955ca0cf0d9b04fa36d",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/DialogPreviewScope.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/DialogPreviewScope.smali",
+      "parent_sha256": "5a75334ccfd63070bd4560fa071eeca032bd4f662d505e201d0dd70a69d5e23a",
+      "sha256": "5a75334ccfd63070bd4560fa071eeca032bd4f662d505e201d0dd70a69d5e23a",
+      "size": 15755,
+      "status": "KEEP",
+      "target_class_sha256": "5a75334ccfd63070bd4560fa071eeca032bd4f662d505e201d0dd70a69d5e23a",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/DialogPreviewView.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/DialogPreviewView.smali",
+      "parent_sha256": "7c54c22c2ddc9e56ba987c67b287f1be3816f398f1a76053c0710f39c8988a89",
+      "sha256": "7c54c22c2ddc9e56ba987c67b287f1be3816f398f1a76053c0710f39c8988a89",
+      "size": 37039,
+      "status": "KEEP",
+      "target_class_sha256": "7c54c22c2ddc9e56ba987c67b287f1be3816f398f1a76053c0710f39c8988a89",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/NativeRowHost.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex3/org/vtlite/reborn/id64/NativeRowHost.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "f8402cf9156db7cf0958ec389f7e8569c2e96dab794822e1cacb17970af1595f",
+      "size": 40847,
+      "status": "ADD",
+      "target_evidence": "R2 accepted historic scoped correspondence"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/ReadOnlyDialogPreview.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/ReadOnlyDialogPreview.smali",
+      "parent_sha256": "aa1366f40c0009893af3e0e1bdb8b9aaf8af8e0313b98bd7d8941a09b2ded4ed",
+      "sha256": "aa1366f40c0009893af3e0e1bdb8b9aaf8af8e0313b98bd7d8941a09b2ded4ed",
+      "size": 13383,
+      "status": "KEEP",
+      "target_class_sha256": "aa1366f40c0009893af3e0e1bdb8b9aaf8af8e0313b98bd7d8941a09b2ded4ed",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/WideDialogListProjection.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/WideDialogListProjection.smali",
+      "parent_sha256": "7be6b4ed8c249dd2523f28c35ef5586a641491a84b30df5585ef896efb584feb",
+      "sha256": "7be6b4ed8c249dd2523f28c35ef5586a641491a84b30df5585ef896efb584feb",
+      "size": 8225,
+      "status": "KEEP",
+      "target_class_sha256": "7be6b4ed8c249dd2523f28c35ef5586a641491a84b30df5585ef896efb584feb",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/WideDialogPreviewView.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/WideDialogPreviewView.smali",
+      "parent_sha256": "f80bda2ce51d13e1e92887829bdec41d927205c65f96bc498bd5574e9c83d55b",
+      "sha256": "f80bda2ce51d13e1e92887829bdec41d927205c65f96bc498bd5574e9c83d55b",
+      "size": 4674,
+      "status": "KEEP",
+      "target_class_sha256": "f80bda2ce51d13e1e92887829bdec41d927205c65f96bc498bd5574e9c83d55b",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/WideProfileCatalog.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "N402:smali/smali_classes3/org/vtlite/reborn/id64/WideProfileCatalog.smali",
+      "parent_sha256": "61b8f56d1bad6e4ecda53e24a28269c0df069bb5295345277f6c125d752ffdf6",
+      "sha256": "61b8f56d1bad6e4ecda53e24a28269c0df069bb5295345277f6c125d752ffdf6",
+      "size": 7663,
+      "status": "KEEP",
+      "target_class_sha256": "61b8f56d1bad6e4ecda53e24a28269c0df069bb5295345277f6c125d752ffdf6",
+      "target_evidence": "Normalized class byte-for-byte matches frozen v5046 (DEX3)"
+    },
+    "smali/smali_classes6/RebornLauncherDialog$Cancel.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex6/RebornLauncherDialog$Cancel.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "0baccfea128ee49de3cf65dfd640dd9da425995ec46e8ab4651b0b85b3a16794",
+      "size": 788,
+      "status": "ADD",
+      "target_evidence": "R3: N438/N439 and accepted scoped final check"
+    },
+    "smali/smali_classes6/RebornLauncherDialog$Confirm.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex6/RebornLauncherDialog$Confirm.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "f2551e74ffeeacc664d7a78899c6917f4dff9fdcd9cd22b1bb429549749c51ba",
+      "size": 3822,
+      "status": "ADD",
+      "target_evidence": "R3: N438/N439 and accepted scoped final check"
+    },
+    "smali/smali_classes6/RebornLauncherDialog.smali": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "accepted R1–R3 source-only snapshot:historical-owned/dex6/RebornLauncherDialog.smali",
+      "previous_snapshot_sha256": "2d575c39a6dc8fe5414a114e20cb094f00d3b226dd14e0eeb8f97722925eccc7",
+      "sha256": "c1ed0dad390d722f8dc8fde392fbce6dc7b762d1551f4f164054583bc89a195b",
+      "size": 8840,
+      "status": "ADD",
+      "target_evidence": "R3: N438/N439 and accepted scoped final check"
+    },
+    "verify_manifest.py": {
+      "disposition": "candidate_owner_source_or_project_tool; coordinator_review_required",
+      "origin": "Cumulative release documentation",
+      "sha256": "d78ad40e3fd6bb6f17ae47024153b47325b3523a55dd742b818c5d8aac3be7ca",
+      "size": 1145,
+      "status": "DOC",
+      "target_evidence": "Not APK payload"
+    }
+  },
+  "hold": {
+    "smali/smali_classes3/org/vtlite/reborn/id64/CP569PageUi.smali": {
+      "parent_sha256": "02681278a5d9436cb27b0ad2942f739841fd9f627adba2daa027ef3f27d34c98",
+      "reason": "N402 source differs from final; no accepted current owned replacement in proven inputs",
+      "target_class_sha256": "e01390bdbcda330cad5f0c77deba1a71a4feea901341520953a189a722919cd4"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/DialogPageModel$Row.smali": {
+      "parent_sha256": "c9856853820929c7e7ad080d34b297e9d0ee5cf470f262eca779b7796fedba42",
+      "reason": "N402 source differs from final; no accepted current owned replacement in proven inputs",
+      "target_class_sha256": "6ce412b29c9ac26436c47fdd8b72a4242d30867a6e68b1c058931bad0cafd12b"
+    },
+    "smali/smali_classes3/org/vtlite/reborn/id64/DialogPageModel.smali": {
+      "parent_sha256": "adc2b1844e4a046ef91eda1c5d3b5c9b27ae1e22ea63ce88b83f340689c7f5e0",
+      "reason": "N402 source differs from final; no accepted current owned replacement in proven inputs",
+      "target_class_sha256": "ae993dfae1d4d63dcb7eab063a0391d6510c2c509b8e93994915e68303420b60"
+    }
+  },
+  "hold_other": [
+    "Unverified or mixed parent files outside the explicit selected subset; not copied and not counted as removed.",
+    "Other ID64 paths: not covered by this subset; no inference of caller compatibility.",
+    "The 11 legacy launcher assets: identified provenance but no confirmed redistribution grant.",
+    "Exact lawful public QA5038 base and full rebuild of v5046 are not established.",
+    "Third-party binaries, images, access-control or auth/session internals, private records and secrets excluded."
+  ],
+  "parent": {
+    "bytes": 186034737,
+    "manifest_sha256": "0122e41f052afb28b0d5c3c6dc88663452a0d3c3d1b2982a1095c601a9940647",
+    "reference": "https://github.com/Ahaozpj/VTLite-Reborn/releases/tag/v4991-cp371",
+    "sha256": "b165d56d9ee1d014889a1fb1b3bed431cb276470e05f8c484d6673883ae9e2d3"
+  },
+  "status": "PARTIAL_CUMULATIVE_SOURCE_ONLY",
+  "task": "REL-V5046-CUMULATIVE-PARENT-UPDATE",
+  "versionCode": 5046
+}

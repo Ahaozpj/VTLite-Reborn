@@ -1,0 +1,278 @@
+{
+  "new-ui": [
+    {
+      "path": "dex6/ru/vtosters/lite/ui/fragments/VTSettings.smali",
+      "before_sha256": "27a59df019dd1c40278f3f614ff5c37072025dab04833e7b21ee4fb47a9fefa0",
+      "after_sha256": "6437a09fb0e5fc4bb2d7d7b6c675531c5bddb4d37d3077d195f829177cedcb5e",
+      "edits": [
+        {
+          "line_index": 476,
+          "delete": 9,
+          "insert": []
+        },
+        {
+          "line_index": 4347,
+          "delete": 0,
+          "insert": [
+            "    invoke-static/range {p0 .. p0}, Lorg/vtlite/reborn/experimental/ExperimentalSettingsEntry;->install(Lru/vtosters/lite/ui/fragments/VTSettings;)V\n",
+            "\n"
+          ]
+        },
+        {
+          "line_index": 4736,
+          "delete": 6,
+          "insert": []
+        }
+      ]
+    },
+    {
+      "path": "dex6/ru/vtosters/lite/ui/fragments/MessagesFragment.smali",
+      "before_sha256": "411395eba534e57310f6a1f2106626f31aa3dc9870b7db4f00b4fa08c4f23387",
+      "after_sha256": "23ab5ccf6ed73eb8bd697e06efc236d26a359646704cf2b4cd35bb19a56a215f",
+      "edits": [
+        {
+          "line_index": 296,
+          "delete": 6,
+          "insert": []
+        }
+      ]
+    }
+  ],
+  "ui-lifecycle": [
+    {
+      "path": "dex6/ru/vtosters/lite/ui/fragments/VTSettings.smali",
+      "before_sha256": "6437a09fb0e5fc4bb2d7d7b6c675531c5bddb4d37d3077d195f829177cedcb5e",
+      "after_sha256": "1b4457c546ad6502d2dbfec995dec54efe928b178ed408b0954b01ac8f067dc9",
+      "edits": [
+        {
+          "line_index": 4731,
+          "delete": 0,
+          "insert": [
+            "\n",
+            ".method public onPause()V\n",
+            "    .registers 1\n",
+            "    invoke-static {p0}, Lorg/vtlite/reborn/experimental/ExperimentalSettingsEntry;->dismissFor(Lru/vtosters/lite/ui/fragments/VTSettings;)V\n",
+            "    invoke-super {p0}, Lru/vtosters/lite/ui/fragments/TrackedMaterialPreferenceToolbarFragment;->onPause()V\n",
+            "    return-void\n",
+            ".end method\n",
+            "\n",
+            ".method public onDestroyView()V\n",
+            "    .registers 1\n",
+            "    invoke-static {p0}, Lorg/vtlite/reborn/experimental/ExperimentalSettingsEntry;->dismissFor(Lru/vtosters/lite/ui/fragments/VTSettings;)V\n",
+            "    invoke-super {p0}, Lru/vtosters/lite/ui/fragments/TrackedMaterialPreferenceToolbarFragment;->onDestroyView()V\n",
+            "    return-void\n",
+            ".end method\n"
+          ]
+        }
+      ]
+    }
+  ],
+  "cover-diagnostics": [
+    {
+      "path": "dex4/com/vk/profile/data/cover/model/VideoCoverItem.smali",
+      "before_sha256": "ba40e3f5ad9688f3e260849d548a73b0f437fa8bd2501b8ba6773b87b10a3785",
+      "after_sha256": "67f28e1b172a26cf25b2418aad553ffab5eb2b64fee410bb971bc52553db47b2",
+      "edits": [
+        {
+          "line_index": 284,
+          "delete": 1,
+          "insert": [
+            "    .registers 6\n"
+          ]
+        },
+        {
+          "line_index": 317,
+          "delete": 0,
+          "insert": [
+            "    move-object v3, v1\n",
+            "\n"
+          ]
+        },
+        {
+          "line_index": 324,
+          "delete": 0,
+          "insert": [
+            "\n",
+            "    invoke-static {v3, v1}, Lorg/vtlite/reborn/cover/CoverTrace;->startProxy(Lcom/vk/dto/stories/model/StoryEntry;Ljava/lang/String;)[J\n",
+            "\n",
+            "    move-result-object v3\n",
+            "\n",
+            "    iput-object v3, v2, Lcom/vk/profile/data/cover/model/VideoCoverItem$load$1;->rebornCoverTicket:[J\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "dex4/com/vk/profile/data/cover/model/VideoCoverItem$load$1.smali",
+      "before_sha256": "c0c8b834bf5e39fcfd48b4521d0e7774fac857261849bd56bc70ee6a64beab6a",
+      "after_sha256": "54c92aa1edb101e01cd154b5364d92aa07f9b391b450106522acaec5be1b4cde",
+      "edits": [
+        {
+          "line_index": 31,
+          "delete": 0,
+          "insert": [
+            ".field rebornCoverTicket:[J\n",
+            "\n"
+          ]
+        },
+        {
+          "line_index": 66,
+          "delete": 0,
+          "insert": [
+            "\n",
+            "    iget-object v0, p0, Lcom/vk/profile/data/cover/model/VideoCoverItem$load$1;->rebornCoverTicket:[J\n",
+            "\n",
+            "    invoke-static {v0, p2}, Lorg/vtlite/reborn/cover/CoverTrace;->finishProxy([JLjava/lang/String;)V\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "dex4/com/vk/profile/data/cover/model/ImageCoverItem$a.smali",
+      "before_sha256": "6180e77b121fe57b0b058c9d06f82f522f7c7151d24683f51dc09b6649a2cad0",
+      "after_sha256": "4e876b838fa1da183da5b630325bda26b0ecd9ac4e918328ae6568fd07868336",
+      "edits": [
+        {
+          "line_index": 20,
+          "delete": 0,
+          "insert": [
+            ".field private final rebornCoverTicket:[J\n",
+            "\n"
+          ]
+        },
+        {
+          "line_index": 43,
+          "delete": 0,
+          "insert": [
+            "    invoke-static {}, Lorg/vtlite/reborn/cover/CoverTrace;->startImage()[J\n",
+            "\n",
+            "    move-result-object p1\n",
+            "\n",
+            "    iput-object p1, p0, Lcom/vk/profile/data/cover/model/ImageCoverItem$a;->rebornCoverTicket:[J\n",
+            "\n"
+          ]
+        },
+        {
+          "line_index": 50,
+          "delete": 0,
+          "insert": [
+            "\n",
+            "    iget-object p1, p0, Lcom/vk/profile/data/cover/model/ImageCoverItem$a;->rebornCoverTicket:[J\n",
+            "\n",
+            "    const/4 p2, 0x1\n",
+            "\n",
+            "    invoke-static {p1, p2}, Lorg/vtlite/reborn/cover/CoverTrace;->finish([JI)V\n"
+          ]
+        },
+        {
+          "line_index": 126,
+          "delete": 0,
+          "insert": [
+            "    iget-object v0, p0, Lcom/vk/profile/data/cover/model/ImageCoverItem$a;->rebornCoverTicket:[J\n",
+            "\n",
+            "    const/4 v1, 0x2\n",
+            "\n",
+            "    invoke-static {v0, v1}, Lorg/vtlite/reborn/cover/CoverTrace;->finish([JI)V\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "dex4/com/vk/profile/data/cover/model/VideoCoverItem$b.smali",
+      "before_sha256": "a72d25868f59841a56b3df9dd4f93ca481d2183d54229246fc5af88beaf3f101",
+      "after_sha256": "38fb06cc758dadabdad18a88a4d29fa5814fbb00dc8de044b1357a2d822c705e",
+      "edits": [
+        {
+          "line_index": 106,
+          "delete": 0,
+          "insert": [
+            "    invoke-static {}, Lorg/vtlite/reborn/cover/CoverTrace;->playerError()V\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "dex11/org/vtlite/reborn/diagnostics/DiagnosticUi.smali",
+      "before_sha256": "45d38a05ee32999fd84eaaa429ed478aa7412830f8a89522cbfdde5b3039b92a",
+      "after_sha256": "97bcb4c73b87c6d7cc276f85b2c79d22cc9e4437288254683059b717182b9876",
+      "edits": [
+        {
+          "line_index": 8606,
+          "delete": 0,
+          "insert": [
+            "\n",
+            ".method public static coverReserve(JI)I\n",
+            "    .locals 3\n",
+            "    sget-object v0, Lorg/vtlite/reborn/diagnostics/DiagnosticUi;->GATE:Ljava/lang/Object;\n",
+            "    monitor-enter v0\n",
+            "    :try_start\n",
+            "    invoke-static {p0,p1}, Lorg/vtlite/reborn/diagnostics/DiagnosticUi;->rebornMemberAllowedLocked(J)Z\n",
+            "    move-result v1\n",
+            "    if-eqz v1, :denied\n",
+            "    invoke-static {p0,p1,p2}, Lorg/vtlite/reborn/cover/CoverTrace;->reserve(JI)I\n",
+            "    move-result v1\n",
+            "    goto :done\n",
+            "    :denied\n",
+            "    const/4 v1, 0x0\n",
+            "    :done\n",
+            "    monitor-exit v0\n",
+            "    :try_end\n",
+            "    .catchall {:try_start .. :try_end} :caught\n",
+            "    return v1\n",
+            "    :caught\n",
+            "    move-exception v2\n",
+            "    monitor-exit v0\n",
+            "    const/4 v1, 0x0\n",
+            "    return v1\n",
+            ".end method\n",
+            "\n",
+            ".method public static coverComplete(JII)V\n",
+            "    .locals 3\n",
+            "    sget-object v0, Lorg/vtlite/reborn/diagnostics/DiagnosticUi;->GATE:Ljava/lang/Object;\n",
+            "    monitor-enter v0\n",
+            "    :try_start\n",
+            "    invoke-static {p0,p1}, Lorg/vtlite/reborn/diagnostics/DiagnosticUi;->rebornMemberAllowedLocked(J)Z\n",
+            "    move-result v1\n",
+            "    if-eqz v1, :done\n",
+            "    invoke-static {p0,p1,p2,p3}, Lorg/vtlite/reborn/cover/CoverTrace;->complete(JII)V\n",
+            "    :done\n",
+            "    monitor-exit v0\n",
+            "    :try_end\n",
+            "    .catchall {:try_start .. :try_end} :caught\n",
+            "    return-void\n",
+            "    :caught\n",
+            "    move-exception v2\n",
+            "    monitor-exit v0\n",
+            "    return-void\n",
+            ".end method\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "dex11/org/vtlite/reborn/diagnostics/DiagnosticSession.smali",
+      "before_sha256": "2e3d2f2764fa01339620225074cedd862204f47ae285ce95d23c2bbdcdc6b6f8",
+      "after_sha256": "c924e01132cff545c54f35434222e93734bdcea0d1492d47dbee5ddd34763094",
+      "edits": [
+        {
+          "line_index": 9050,
+          "delete": 0,
+          "insert": [
+            "    const-string v1, \"\\nlive_cover_trace_r5=\"\n",
+            "\n",
+            "    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n",
+            "\n",
+            "    invoke-static {v4, v5}, Lorg/vtlite/reborn/cover/CoverTrace;->safeSummary(J)Ljava/lang/String;\n",
+            "\n",
+            "    move-result-object v1\n",
+            "\n",
+            "    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n",
+            "\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
