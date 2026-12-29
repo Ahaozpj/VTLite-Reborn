@@ -2,7 +2,7 @@
 
 [Все опубликованные APK](https://github.com/Ahaozpj/VTLite-Reborn/releases) · [Установка](docs/INSTALL.md) · [Известные проблемы](docs/STATUS.md)
 
-## [5.59.1 / v5046] — 20.12.2026 · публичный Pre-release
+## [v5046] — 20.12.2026 · публичный Pre-release
 
 **Актуальный публичный выпуск.** [Скачать APK](https://github.com/Ahaozpj/VTLite-Reborn/releases/download/v5046-source-only/VTLite_Reborn_v5046.apk) · [Релиз и подробный changelog](https://github.com/Ahaozpj/VTLite-Reborn/releases/tag/v5046-source-only). Исторический тег `v5046-source-only` сохранён; в нём опубликованы APK и накопительный частичный комплект исходников.
 
