@@ -1,0 +1,30 @@
+name: Предложение функции
+description: Идея для развития VTLite Reborn
+title: "[Идея]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Пожалуйста, не включайте личные данные. Предложение не является обещанием реализации."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему решит функция?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Как должно работать?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Пример, альтернативы или важные ограничения
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Конфиденциальность
+      options:
+        - label: В предложении нет личных данных или секретов аккаунта.
+          required: true

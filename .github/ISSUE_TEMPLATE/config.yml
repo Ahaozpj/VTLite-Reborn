@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Инструкция по диагностике
+    url: https://github.com/Ahaozpj/VTLite-Reborn/blob/main/docs/LOGS.md
+    about: Как описать проблему и не раскрыть конфиденциальные данные.
+  - name: Безопасность и приватность
+    url: https://github.com/Ahaozpj/VTLite-Reborn/blob/main/SECURITY.md
+    about: Как безопасно сообщить о проблеме безопасности.
