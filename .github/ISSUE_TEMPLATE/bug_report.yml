@@ -1,0 +1,48 @@
+name: Ошибка приложения
+description: Сообщить о воспроизводимой проблеме VTLite Reborn
+title: "[Ошибка]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за помощь! Issue публичный. Не прикладывайте необработанные журналы, переписки, пароль, токен, cookies, приватные ссылки или данные аккаунта.
+  - type: input
+    id: version
+    attributes:
+      label: Версия Reborn / APK
+      description: Посмотрите «О приложении».
+      placeholder: 5.59.1 / 5046
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Модель устройства и Android
+      placeholder: Например, Android 15
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Как воспроизвести
+      placeholder: "1. Открыть…\n2. Нажать…"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Что ожидали и что произошло
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Дополнительные сведения
+      description: Когда появилась ошибка, повторяется ли после перезапуска, обезличенный скриншот. Не загружайте сырые логи.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Конфиденциальность
+      options:
+        - label: Я не включил пароли, токены, переписку и личные данные.
+          required: true
