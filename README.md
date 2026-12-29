@@ -2,21 +2,21 @@
 
 <img src="docs/assets/reborn-banner.svg" alt="VTLite Reborn — возвращаем к жизни лёгкий клиент" width="100%">
 
-<a href="https://github.com/Ahaozpj/VTLite-Reborn/releases/tag/v5046-source-only"><img src="docs/assets/badge-version.svg" alt="Публичная версия 5.59.1"></a>
+<a href="https://github.com/Ahaozpj/VTLite-Reborn/releases/tag/v5046-source-only"><img src="docs/assets/badge-version.svg" alt="Публичная версия v5046"></a>
 <img src="docs/assets/badge-android.svg" alt="Android">
 <a href="https://github.com/Ahaozpj/VTLite-Reborn/releases/tag/v5046-source-only"><img src="docs/assets/badge-status.svg" alt="Предварительный выпуск"></a>
 
 **Неофициальный Android-клиент VK на основе VTosters Lite.**  
 Восстановление привычных функций, улучшение интерфейса и диагностика проблем.
 
-### [⬇ Скачать VTLite Reborn 5.59.1 (APK)](https://github.com/Ahaozpj/VTLite-Reborn/releases/download/v5046-source-only/VTLite_Reborn_v5046.apk)
+### [⬇ Скачать VTLite Reborn v5046 (APK)](https://github.com/Ahaozpj/VTLite-Reborn/releases/download/v5046-source-only/VTLite_Reborn_v5046.apk)
 
 [Все выпуски](https://github.com/Ahaozpj/VTLite-Reborn/releases) · [Что нового](CHANGELOG.md) · [Как установить](docs/INSTALL.md) · [Сообщить об ошибке](https://github.com/Ahaozpj/VTLite-Reborn/issues/new/choose)
 
 </div>
 
 > [!IMPORTANT]
-> Актуальный публичный APK — **5.59.1 / v5046**, предварительный выпуск от 20 декабря 2026 г. Экспериментальные сборки разработки не являются публичными релизами. Работоспособность входа и всех функций на каждом аккаунте пока не гарантируется.
+> Актуальный публичный APK — **v5046**, предварительный выпуск от 20 декабря 2026 г. Экспериментальные сборки разработки не являются публичными релизами. Работоспособность входа и всех функций на каждом аккаунте пока не гарантируется.
 
 ## Возможности
 
